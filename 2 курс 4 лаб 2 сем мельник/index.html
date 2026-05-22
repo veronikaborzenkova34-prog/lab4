@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управління даними та Валідація</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <h2>ShopAdmin Panel</h2>
+            <div class="auth-controls">
+                <span id="userInfo">Ви не авторизовані</span>
+                <button id="openAuthBtn">Вхід / Реєстрація</button>
+                <button id="logoutBtn" class="hidden">Вийти</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="catalog-section">
+            <h3>Каталог пропозицій </h3>
+            <div id="catalogGrid" class="catalog-grid"></div>
+        </section>
+
+        <section class="cart-section">
+            <button id="checkoutBtn" class="btn-checkout">Оформити замовлення з кошика</button>
+        </section>
+
+        <section id="adminPanel" class="admin-panel hidden">
+            <h3>Панель адміністратора: Управління та Статистика</h3>
+            
+            <form id="addProductForm" class="admin-form">
+                <h4>Додати новий товар (CRUD: Create)</h4>
+                <input type="text" id="prodName" placeholder="Назва товару" required>
+                <input type="number" id="prodPrice" placeholder="Ціна (грн)" required>
+                <button type="submit">Додати пропозицію</button>
+            </form>
+
+            <h4>Діаграма популярності товарів (Додатково*)</h4>
+            <div id="chartContainer" class="chart-container"></div>
+        </section>
+    </main>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            
+            <div class="forms-wrapper">
+                <form id="loginForm" class="auth-form">
+                    <h3>Авторизація</h3>
+                    <div class="form-group">
+                        <label>Логін *</label>
+                        <input type="text" id="loginUser" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль *</label>
+                        <input type="password" id="loginPass" required>
+                    </div>
+                    <div id="loginMessage" class="message"></div>
+                    <button type="submit" class="btn-submit">Увійти</button>
+                </form>
+
+                <div class="v-divider"></div>
+
+                <form id="registerForm" class="auth-form">
+                    <h3>Реєстрація</h3>
+                    <div class="form-group">
+                        <label>Логін *</label>
+                        <input type="text" id="regLogin">
+                        <span class="error-text" id="errLogin"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль *</label>
+                        <input type="password" id="regPass" placeholder="Мін. 8 знаків, 1 цифра, 1 велика">
+                        <span class="error-text" id="errPass"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Повторіть пароль *</label>
+                        <input type="password" id="regPassConfirm">
+                        <span class="error-text" id="errPassConfirm"></span>
+                    </div>
+                    <div id="registerMessage" class="message"></div>
+                    <button type="submit" class="btn-submit">Створити акаунт</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
